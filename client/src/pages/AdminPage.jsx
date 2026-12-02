@@ -1,151 +1,160 @@
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
+import "./AdminPage.css";
 import UserContext from "../context/UserContext";
 import Button from "../component/ui/Button";
 import useApi from "../hooks/useApi";
 import Modal from "../component/ui/Modal";
+import ModalContent from "../component/ui/ModalContent";
+import AdminCollapse from "../component/admin/AdminCollapse";
+import ScheduleCalendar from "../component/schedule/ScheduleCalendar";
+
 
 export default function AdminPage() {
 	const { user, logout } = useContext(UserContext);
 	const { execute, loading, data, error } = useApi();
+
 	const [modalType, setModalType] = useState(null);
 	const [selectedGroup, setSelectedGroup] = useState(null);
+	const [editingItem, setEditingItem] = useState(null);
+	const [deleteItem, setDeleteItem] = useState(null);
 
-	useEffect(() => {
-		async function getData() {
-			await execute({
-				method: "GET",
-				url: "/admin/dashboard",
-			});
-		}
+	const urls = {
+		group: "/admin/groups",
+		teacher: "/admin/teachers",
+		student: "/admin/students",
+		discipline: "/admin/disciplines",
+	};
 
-		getData();
+	const getData = useCallback(async () => {
+		await execute({
+			method: "GET",
+			url: "/admin/dashboard",
+		});
 	}, [execute]);
 
-	if (loading) {
-		return <div>Загрузка...</div>;
-	}
+	useEffect(() => {
+		getData();
+	}, [getData]);
 
-	if (error) {
-		return <div>{error}</div>;
-	}
+	const closeModal = () => {
+		setModalType(null);
+		setEditingItem(null);
+		setSelectedGroup(null);
+	};
 
-	console.log(data);
+	const handleEdit = (type, item) => {
+		setEditingItem(item);
+		setModalType(type);
+
+		if (type === "student") {
+			setSelectedGroup(item.group || { id: item.group_id });
+		}
+	};
+
+	const handleSave = async (event) => {
+		event.preventDefault();
+
+		const formData = new FormData(event.currentTarget);
+		const values = Object.fromEntries(formData.entries());
+
+		// При редактировании пустой пароль не отправляем
+		if (editingItem && !values.password?.trim()) {
+			delete values.password;
+		}
+
+		const isEditing = editingItem !== null;
+
+		const res = await execute({
+			method: isEditing ? "PATCH" : "POST",
+			url: isEditing ? `${urls[modalType]}/${editingItem.id}` : urls[modalType],
+			data: values,
+		});
+
+		if (res !== null) {
+			closeModal();
+			await getData();
+		}
+	};
+
+	const handleDelete = (type, item) => {
+		setDeleteItem({ type, item });
+	};
+
+	const confirmDelete = async (event) => {
+		event.preventDefault();
+
+		if (!deleteItem) return;
+
+		const { type, item } = deleteItem;
+
+		const res = await execute({
+			method: "DELETE",
+			url: `${urls[type]}/${item.id}`,
+		});
+
+		if (res !== null) {
+			setDeleteItem(null);
+			await getData();
+		}
+	};
 
 	return (
 		<main>
-			<h1>Панель администратора</h1>
+			<h2>Панель администратора</h2>
 
-			<p>{user?.full_name}</p>
+			<div className="admin-page-header">
+				<span style={{fontSize: '30px'}}>{user?.full_name}</span>
+				<Button onClick={logout} className="btn-exit">Выйти</Button>
+			</div>
 
-			<Button onClick={logout}>Выйти</Button>
+			{loading && <p>Загрузка...</p>}
+			{error && <p>{error}</p>}
 
-			<h2>Группы</h2>
-			<Button onClick={() => setModalType("group")}>Добавить группу</Button>
+			<AdminCollapse
+				data={data}
+				setModalType={setModalType}
+				setSelectedGroup={setSelectedGroup}
+				onEdit={handleEdit}
+				onDelete={handleDelete}
+			/>
 
-			{data?.groups?.map((group) => (
-				<div key={group.id}>
-					<h3>{group.name}</h3>
-					<Button
-						onClick={() => {
-							setSelectedGroup(group);
-							setModalType("student");
-						}}
-					>
-						Добавить студента
-					</Button>
+			<ScheduleCalendar/>
 
-					{group.students.map((student) => (
-						<div key={student.id}>
-							<p>{student.user?.full_name}</p>
-							<p>Логин: {student.user?.login}</p>
-						</div>
-					))}
-				</div>
-			))}
-
-			<h2>Преподаватели</h2>
-			<Button onClick={() => setModalType("teacher")}>
-				Добавить преподавателя
-			</Button>
-			{data?.teachers?.map((teacher) => (
-				<div key={teacher.id}>{teacher.user?.full_name}</div>
-			))}
 			{modalType && (
 				<Modal
 					title={
-						modalType === "group"
-							? "Добавить группу"
-							: modalType === "student"
-								? `Добавить студента в группу ${selectedGroup?.name}`
-								: "Добавить преподавателя"
+						editingItem
+							? "Изменить запись"
+							: modalType === "group"
+								? "Добавить группу"
+								: modalType === "student"
+									? `Добавить студента в группу ${selectedGroup?.name || ""}`
+									: modalType === "teacher"
+										? "Добавить преподавателя"
+										: "Добавить дисциплину"
 					}
-					onClose={() => {
-						setModalType(null);
-						setSelectedGroup(null);
-					}}
-					onSubmit={(event) => {
-						event.preventDefault();
-						console.log("Тип:", modalType);
-						console.log("Группа:", selectedGroup);
-					}}
+					onClose={closeModal}
+					onSubmit={handleSave}
+					loading={loading}
+					submitText={editingItem ? "Сохранить" : "Добавить"}
 				>
-					{modalType === "group" && (
-						<>
-							<label>Название группы</label>
-							<input
-								type="text"
-								name="groupName"
-								placeholder="Например, ИС-21"
-								required
-							/>
-						</>
-					)}
+					<ModalContent
+						modalType={modalType}
+						selectedGroup={selectedGroup}
+						initialData={editingItem}
+					/>
+				</Modal>
+			)}
 
-					{modalType === "student" && (
-						<>
-							<label>ФИО студента</label>
-							<input
-								type="text"
-								name="fullName"
-								placeholder="Иванов Иван Иванович"
-								required
-							/>
-
-							<label>Логин</label>
-							<input type="text" name="login" placeholder="Логин" required />
-
-							<label>Пароль</label>
-							<input
-								type="password"
-								name="password"
-								placeholder="Пароль"
-								required
-							/>
-						</>
-					)}
-
-					{modalType === "teacher" && (
-						<>
-							<label>ФИО преподавателя</label>
-							<input
-								type="text"
-								name="fullName"
-								placeholder="Иванов Иван Иванович"
-								required
-							/>
-
-							<label>Логин</label>
-							<input type="text" name="login" placeholder="Логин" required />
-
-							<label>Пароль</label>
-							<input
-								type="password"
-								name="password"
-								placeholder="Пароль"
-								required
-							/>
-						</>
-					)}
+			{deleteItem && (
+				<Modal
+					title="Подтверждение удаления"
+					onClose={() => setDeleteItem(null)}
+					onSubmit={confirmDelete}
+					loading={loading}
+					submitText="Удалить"
+				>
+					<p>Вы действительно хотите удалить эту запись?</p>
 				</Modal>
 			)}
 		</main>

@@ -1,0 +1,159 @@
+.lesson-details {
+	min-height: 600px;
+	padding: 40px 32px;
+	box-sizing: border-box;
+	background: #fff;
+	border: 1px solid #e1e5e8;
+	border-radius: 12px;
+}
+
+/* Карточка до выбора занятия */
+.lesson-details-empty {
+	min-height: 280px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 30px;
+	text-align: center;
+}
+
+.lesson-details-empty-icon {
+	margin-bottom: 16px;
+	font-size: 32px;
+}
+
+.lesson-details-empty h3 {
+	margin: 0 0 10px;
+	color: #1e293b;
+	font-size: 20px;
+}
+
+.lesson-details-empty p {
+	max-width: 260px;
+	margin: 0;
+	color: #7b8490;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+/* Дата */
+.lesson-details-date {
+	margin-bottom: 36px;
+	color: #7b8490;
+	font-size: 18px;
+	font-weight: 400;
+}
+
+/* Название дисциплины */
+.lesson-details-title {
+	margin: 0 0 34px;
+	color: #1e293b;
+	font-size: 32px;
+	font-weight: 600;
+}
+
+/* Время */
+.lesson-details-time {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 30px;
+	color: #1e293b;
+	font-size: 22px;
+}
+
+/* Преподаватель и тема */
+.lesson-details-section {
+	margin-bottom: 30px;
+}
+
+.lesson-details-label {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 14px;
+	color: #7b8490;
+	font-size: 18px;
+}
+
+.lesson-details-section p {
+	margin: 0;
+	color: #1e293b;
+	font-size: 20px;
+	line-height: 1.5;
+}
+
+/* Иконки */
+.lesson-details-icon {
+	display: inline-block;
+	width: 26px;
+	height: 26px;
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+.lesson-details-icon-camera {
+	width: 30px;
+	height: 30px;
+}
+
+/* Запись */
+.lesson-details-recording {
+	margin-top: 0;
+}
+
+.lesson-details-recording-title {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 12px;
+	color: #1e293b;
+	font-size: 20px;
+}
+
+.lesson-details-recording p,
+.lesson-details-recording a {
+	color: #7b8490;
+	font-size: 17px;
+	line-height: 1.7;
+}
+
+.lesson-details-recording a {
+	color: #0d858e;
+}
+
+.lesson-action-button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+	min-height: 48px;
+	margin: 24px 0;
+	padding: 12px;
+	box-sizing: border-box;
+	border: none;
+	border-radius: 9px;
+	background: #0d858e;
+	color: #fff;
+	font-size: 18px;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.lesson-action-button:hover:not(:disabled) {
+	background: #0b737b;
+}
+
+.lesson-action-button:disabled {
+	background: #cbd5e1;
+	cursor: not-allowed;
+}
+
+.lesson-action-button .lesson-details-icon {
+	width: 26px;
+	height: 26px;
+}

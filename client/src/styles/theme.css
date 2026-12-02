@@ -1,12 +1,30 @@
 :root {
-  /* Основные цвета */
-  --color-primary: #0a7e8b;
-  --color-background: #f7f9fb;
-  --color-surface: #ffffff;
-  --color-text: #1d192e;
-  --color-text-secondary: #697788;
-  --color-border: #dce2e8;
+	/* Основные цвета */
+	--color-primary: #0a7e8b;
+	--color-background: #f7f9fb;
+	--color-surface: #ffffff;
+	--color-text: #1d192e;
+	--color-text-secondary: #697788;
+	--color-border: #dce2e8;
 
-  /* Скругления */
-  --radius: 5px;
+	/* Скругления */
+	--radius: 5px;
+
+	font-size: 20px;
+}
+
+/* Корректная высота приложения на мобильных устройствах */
+@media (max-width: 639px) {
+	html,
+	body,
+	#root {
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		padding: 0;
+	}
+
+	body {
+		overflow: hidden;
+	}
 }

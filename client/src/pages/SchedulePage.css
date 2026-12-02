@@ -1,0 +1,276 @@
+.nav {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 72px;
+	background-color: var(--color-surface);
+}
+
+.nav-schedule {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin: 0;
+}
+
+h1 {
+	margin: 0;
+	font-size: 30px;
+}
+
+.nav-icon {
+	width: 25px;
+}
+
+.btn-exit-schedule {
+	background-color: transparent;
+	border: none;
+	width: 60px;
+}
+
+.btn-exit-icon {
+	width: 50px;
+}
+
+.main-schedule {
+	display: grid;
+	grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr) minmax(0, 0.9fr);
+	gap: 20px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 24px;
+	box-sizing: border-box;
+	background-color: var(--color-background);
+	align-items: start;
+	height: 100vh;
+}
+
+.schedule-profile,
+.schedule-calendar-frofile,
+.schedule-details {
+	min-width: 0;
+}
+
+/* Мобильная версия */
+@media (max-width: 639px) {
+	.nav {
+		height: 64px;
+		padding: 0 16px;
+		box-sizing: border-box;
+		position: relative;
+		top: 8px;
+	}
+
+	.nav-schedule {
+		gap: 8px;
+	}
+
+	.nav-schedule h1 {
+		font-size: 20px;
+	}
+
+	.nav-icon {
+		width: 23px;
+	}
+
+	.btn-exit-schedule {
+		width: 44px;
+		padding: 0;
+	}
+
+	.btn-exit-icon {
+		width: 36px;
+	}
+
+	.main-schedule {
+		display: block;
+		width: 100%;
+		min-height: calc(100dvh - 64px);
+		padding: 16px;
+		box-sizing: border-box;
+	}
+
+	.schedule-calendar-frofile,
+	.schedule-details {
+		display: none;
+	}
+}
+
+/* Мобильное переключение экранов */
+@media (max-width: 639px) {
+	.mobile-schedule {
+		display: block;
+		width: 100%;
+		height: calc(100dvh - 64px);
+		overflow: hidden;
+		background-color: var(--color-background);
+		touch-action: pan-y;
+	}
+
+	.mobile-schedule-track {
+		display: flex;
+		width: 200%;
+		height: 100%;
+		transform: translateX(0);
+		transition: transform 0.3s ease;
+	}
+
+	.mobile-schedule-track.show-calendar {
+		transform: translateX(-50%);
+	}
+
+	.mobile-schedule-panel {
+		flex: 0 0 50%;
+		width: 50%;
+		height: 100%;
+		min-width: 0;
+		padding: 16px;
+		box-sizing: border-box;
+		overflow-y: auto;
+	}
+
+	.mobile-schedule-panel:first-child {
+		overflow: hidden;
+	}
+
+	.mobile-schedule-panel .schedule-profile-card {
+		min-height: calc(100dvh - 96px);
+	}
+
+	.mobile-calendar-panel h2 {
+		margin: 0 0 12px;
+		font-size: 24px;
+	}
+
+	.main-schedule {
+		display: none;
+	}
+}
+
+/* На компьютере мобильная версия не отображается */
+@media (min-width: 640px) {
+	.mobile-schedule {
+		display: none;
+	}
+}
+
+/* Обучение свайпам — только мобильные устройства */
+@media (max-width: 639px) {
+	.swipe-tutorial-overlay {
+		position: fixed;
+		inset: 0;
+		z-index: 3000;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 24px;
+		box-sizing: border-box;
+		background: rgba(0, 0, 0, 0.62);
+		touch-action: none;
+		user-select: none;
+		-webkit-user-select: none;
+	}
+
+	.swipe-tutorial-card {
+		width: 100%;
+		max-width: 340px;
+		padding: 28px 22px;
+		box-sizing: border-box;
+		border-radius: 20px;
+		background: #ffffff;
+		text-align: center;
+		box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+		pointer-events: none;
+	}
+
+	.swipe-tutorial-progress {
+		display: flex;
+		justify-content: center;
+		gap: 8px;
+		margin-bottom: 24px;
+	}
+
+	.swipe-tutorial-progress span {
+		width: 26px;
+		height: 5px;
+		border-radius: 10px;
+		background: #dce2e8;
+	}
+
+	.swipe-tutorial-progress span.active {
+		background: var(--color-primary);
+	}
+
+	.swipe-tutorial-progress span.completed {
+		background: #7bb9a3;
+	}
+
+	.swipe-tutorial-animation {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 18px;
+		height: 75px;
+		margin-bottom: 16px;
+		color: var(--color-primary);
+		font-size: 38px;
+	}
+
+	.swipe-tutorial-arrow {
+		display: inline-block;
+		font-size: 48px;
+		font-weight: 600;
+	}
+
+	.swipe-left .swipe-tutorial-arrow {
+		animation: tutorial-left 1s ease-in-out infinite;
+	}
+
+	.swipe-right .swipe-tutorial-arrow {
+		animation: tutorial-right 1s ease-in-out infinite;
+	}
+
+	.swipe-tutorial-card h2 {
+		margin: 0 0 10px;
+		color: var(--color-text);
+		font-size: 23px;
+	}
+
+	.swipe-tutorial-card p {
+		margin: 0;
+		color: var(--color-text-secondary);
+		font-size: 15px;
+		line-height: 1.5;
+	}
+
+	.swipe-tutorial-step {
+		display: block;
+		margin-top: 22px;
+		color: var(--color-text-secondary);
+		font-size: 12px;
+	}
+}
+
+@keyframes tutorial-left {
+	0%,
+	100% {
+		transform: translateX(8px);
+		opacity: 0.65;
+	}
+	50% {
+		transform: translateX(-12px);
+		opacity: 1;
+	}
+}
+
+@keyframes tutorial-right {
+	0%,
+	100% {
+		transform: translateX(-8px);
+		opacity: 0.65;
+	}
+	50% {
+		transform: translateX(12px);
+		opacity: 1;
+	}
+}
