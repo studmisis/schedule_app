@@ -1,3 +1,4 @@
+
 'use strict';
 
 const { Model } = require('sequelize');
@@ -8,11 +9,6 @@ module.exports = (sequelize, DataTypes) => {
       Teacher.belongsTo(models.User, {
         foreignKey: 'user_id',
         as: 'user',
-      });
-
-      Teacher.hasMany(models.Discipline, {
-        foreignKey: 'teacher_id',
-        as: 'disciplines',
       });
 
       Teacher.hasMany(models.Lesson, {
@@ -39,10 +35,6 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING(150),
         allowNull: false,
       },
-      contacts: {
-        type: DataTypes.STRING(255),
-        allowNull: true,
-      },
       createdAt: {
         type: DataTypes.DATE,
         allowNull: false,
@@ -56,7 +48,7 @@ module.exports = (sequelize, DataTypes) => {
       sequelize,
       modelName: 'Teacher',
       tableName: 'Teachers',
-      timestamps: false,
+      timestamps: true,
     },
   );
 

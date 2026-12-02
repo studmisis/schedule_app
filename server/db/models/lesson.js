@@ -43,6 +43,10 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.TIME,
         allowNull: false,
       },
+      end_time: {
+        type: DataTypes.TIME,
+        allowNull: false,
+      },
       discipline_id: {
         type: DataTypes.INTEGER,
         allowNull: false,
@@ -84,7 +88,7 @@ module.exports = (sequelize, DataTypes) => {
       sequelize,
       modelName: 'Lesson',
       tableName: 'Lessons',
-      timestamps: false,
+      timestamps: true,
     },
   );
 

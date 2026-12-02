@@ -47,6 +47,11 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING(150),
         allowNull: true,
       },
+      email: {
+        type: DataTypes.STRING(50),
+        allowNull: false,
+        unique: true,
+      },
       is_active: {
         type: DataTypes.BOOLEAN,
         allowNull: false,
@@ -65,7 +70,7 @@ module.exports = (sequelize, DataTypes) => {
       sequelize,
       modelName: 'User',
       tableName: 'Users',
-      timestamps: false,
+      timestamps: true,
     },
   );
 

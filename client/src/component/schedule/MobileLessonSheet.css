@@ -1,0 +1,173 @@
+.mobile-sheet-overlay {
+	display: none;
+}
+
+@media (max-width: 639px) {
+	.mobile-sheet-overlay {
+		position: fixed;
+		inset: 0;
+		z-index: 2000;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		background: rgba(15, 23, 42, 0.45);
+		animation: mobile-sheet-overlay-in 0.2s ease;
+	}
+
+	.mobile-lesson-sheet {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: auto;
+		max-height: 85dvh;
+		padding-bottom: env(safe-area-inset-bottom);
+		box-sizing: border-box;
+		background: #fff;
+		border-radius: 20px 20px 0 0;
+		overflow: hidden;
+		animation: mobile-sheet-in 0.25s ease;
+		will-change: transform;
+	}
+
+	.mobile-sheet-drag-area {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		flex-shrink: 0;
+		padding: 12px 20px 14px;
+		border-bottom: 1px solid #e8eeee;
+		cursor: grab;
+		touch-action: none;
+		user-select: none;
+	}
+
+	.mobile-sheet-drag-area:active {
+		cursor: grabbing;
+	}
+
+	.mobile-lesson-sheet.sheet-animating {
+		transition: transform 0.22s ease;
+	}
+
+	.mobile-sheet-handle {
+		width: 42px;
+		height: 5px;
+		margin-bottom: 12px;
+		border-radius: 10px;
+		background: #cbd5e1;
+	}
+
+	.mobile-sheet-heading {
+		color: #1e293b;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.mobile-sheet-content {
+		flex: 0 1 auto;
+		min-height: 0;
+		padding: 0 18px;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.mobile-sheet-footer {
+		flex-shrink: 0;
+	}
+
+	/* Переопределения только для LessonDetails внутри шторки */
+	.mobile-lesson-sheet .lesson-details {
+		min-height: 0;
+		padding: 22px 0;
+		border: none;
+		border-radius: 0;
+	}
+
+	.mobile-lesson-sheet .lesson-details-date {
+		margin-bottom: 18px;
+		font-size: 14px;
+	}
+
+	.mobile-lesson-sheet .lesson-details-title {
+		margin-bottom: 22px;
+		font-size: 24px;
+	}
+
+	.mobile-lesson-sheet .lesson-details-time {
+		gap: 9px;
+		margin-bottom: 20px;
+		font-size: 17px;
+	}
+
+	.mobile-lesson-sheet .lesson-details-section {
+		margin-bottom: 20px;
+	}
+
+	.mobile-lesson-sheet .lesson-details-label {
+		gap: 9px;
+		margin-bottom: 8px;
+		font-size: 14px;
+	}
+
+	.mobile-lesson-sheet .lesson-details-section p {
+		font-size: 16px;
+	}
+
+	.mobile-lesson-sheet .lesson-details-recording-title {
+		gap: 10px;
+		margin-bottom: 8px;
+		font-size: 16px;
+	}
+
+	.mobile-lesson-sheet .lesson-details-recording p {
+		font-size: 14px;
+	}
+
+	.mobile-lesson-sheet .lesson-action-button {
+		min-height: 46px;
+		margin: 16px 0;
+		font-size: 16px;
+	}
+
+	.mobile-sheet-footer {
+		flex-shrink: 0;
+		padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+		border-top: 1px solid #e8eeee;
+		background: #fff;
+	}
+
+	.mobile-sheet-close {
+		width: 100%;
+		min-height: 46px;
+		border: 1px solid #0d858e;
+		border-radius: 9px;
+		background: #fff;
+		color: #0d858e;
+		font-size: 16px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.mobile-sheet-close:hover {
+		background: #f0fafa;
+	}
+}
+
+@keyframes mobile-sheet-overlay-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes mobile-sheet-in {
+	from {
+		transform: translateY(100%);
+	}
+	to {
+		transform: translateY(0);
+	}
+}

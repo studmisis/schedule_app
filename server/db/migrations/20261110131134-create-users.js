@@ -27,6 +27,11 @@ module.exports = {
         type: Sequelize.STRING(150),
         allowNull: true,
       },
+      email: {
+        type: Sequelize.STRING(255),
+        allowNull: false,
+        unique: true,
+      },
       is_active: {
         type: Sequelize.BOOLEAN,
         allowNull: false,

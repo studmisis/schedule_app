@@ -1,0 +1,65 @@
+.collapse-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	width: 100%;
+	color: #ffffff;
+	font-size: 25px;
+}
+
+.group-item {
+	margin-bottom: 24px;
+}
+
+.admin-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding-bottom: 12px;
+}
+
+.admin-item-actions {
+	display: flex;
+	gap: 8px;
+	flex-shrink: 0;
+}
+
+.student-item {
+	border-bottom: 1px solid #e5e5e5;
+	border: 1px solid grey;
+	border-radius: 15px;
+	margin: 10px 0;
+	padding: 0 10px;
+	font-size: 15px;
+	font-weight: 500;
+}
+
+.item {
+	height: 55px;
+}
+
+.btn {
+	background-color: cadetblue;
+	border: 1px solid #dce2e8;
+	border-radius: 5px;
+	color: white;
+	cursor: pointer;
+	font-size: 20px;
+}
+
+.btn-edit {
+	border: 1px solid #0a7e8b;
+	background-color: transparent;
+	color: var(--color-primary);
+}
+.btn-remove {
+	border: 1px solid red;
+	background-color: transparent;
+	color: red;
+}
+
+.group{
+	font-size: 25px;
+	margin: 0;
+}

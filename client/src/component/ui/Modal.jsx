@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Button from "./Button";
 import "./Modal.css";
 
@@ -7,7 +8,16 @@ export default function Modal({
 	onClose,
 	onSubmit,
 	loading = false,
+	submitText = "Добавить",
 }) {
+	useEffect(() => {
+		document.body.style.overflow = "hidden";
+
+		return () => {
+			document.body.style.overflow = "";
+		};
+	}, []);
+
 	return (
 		<div className="modal-overlay" onClick={onClose}>
 			<div className="modal" onClick={(event) => event.stopPropagation()}>
@@ -28,7 +38,7 @@ export default function Modal({
 						</Button>
 
 						<Button type="submit" disabled={loading}>
-							{loading ? "Добавление..." : "Добавить"}
+							{loading ? "Подождите..." : submitText}
 						</Button>
 					</div>
 				</form>

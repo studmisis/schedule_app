@@ -15,20 +15,6 @@ module.exports = {
         allowNull: false,
         unique: true,
       },
-      description: {
-        type: Sequelize.TEXT,
-        allowNull: true,
-      },
-      teacher_id: {
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'Teachers',
-          key: 'id',
-        },
-        onUpdate: 'CASCADE',
-        onDelete: 'RESTRICT',
-      },
       createdAt: {
         type: Sequelize.DATE,
         allowNull: false,

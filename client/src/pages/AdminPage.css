@@ -1,0 +1,14 @@
+.admin-page-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.btn-exit{
+	background-color: rgb(255, 0, 0);
+	border: 1px solid #dce2e8;
+	border-radius: 5px;
+	color: white;
+	cursor: pointer;
+  font-size: 20px;
+}

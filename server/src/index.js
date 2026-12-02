@@ -5,6 +5,7 @@ import cookieParser from 'cookie-parser';
 import db from '../db/models/index.js';
 import apiAuthRouter from './routes/api/apiAuthRouter.js';
 import apiAdminRouter from './routes/api/apiAdminRouter.js';
+import scheduleRouter from './routes/api/scheduleRouter.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -19,6 +20,7 @@ const { Discipline, User } = db;
 
 app.use('/api/auth', apiAuthRouter);
 app.use('/api/admin', apiAdminRouter);
+app.use('/api/schedule', scheduleRouter);
 
 app.listen(PORT, () => {
   console.log(`Сервер запущен на порте ${PORT}`);

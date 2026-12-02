@@ -18,6 +18,10 @@ module.exports = {
         type: Sequelize.TIME,
         allowNull: false,
       },
+      end_time: {
+        type: Sequelize.TIME,
+        allowNull: false,
+      },
       discipline_id: {
         type: Sequelize.INTEGER,
         allowNull: false,
